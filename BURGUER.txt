@@ -1,0 +1,173 @@
+1.-BUSCAMOS ideas de internet para hero pricipal y demas secciones, vamos a flow y dejamos limpia la imagen, despues en gpt creamos un prompt para crear un video en flow el cual sera del hero principal
+
+2.-ahora limpiamos las imagenes para las secciones con gpt
+
+3.-ahora vamos a subir el video al hosting, despues generamos el prompt en gpt pero añadiendo la url del video y añadiendo la imagen para decirle como queremos el hero principal
+
+4.-nos vamos a google ai studio y pegamos el prompt para que se cree el hero de la web
+https://andreswebm.com/webs-ejemplo/burger/herob-.mp4
+https://andreswebm.com/webs-ejemplo/burger/hero-b2.mp4
+
+5.-ahora vamos a trabajar las secciones, subimos las imagenes al hosting, nos vamos gpt le decimos que queremos generar 4 secciones que sea tipo scroll horizontal cuando el usuario vaya bajando
+https://andreswebm.com/webs-ejemplo/burger/1.png
+https://andreswebm.com/webs-ejemplo/burger/2.png
+https://andreswebm.com/webs-ejemplo/burger/3.png
+https://andreswebm.com/webs-ejemplo/burger/4.png
+
+
+AQUI TIENES EL PROMPT COMPLETO PARA COPIAR Y PEGAR EN GOOGLE AI STUDIO Y PUEDAS VER COMO ESTA COMPUESTA LA WEB
+PUEDES ADAPTARLA A TU GUSTO:
+
+Actúa como un desarrollador Frontend experto en React, Tailwind CSS v4 y Framer Motion (importado de 'motion/react'). Tu objetivo es construir un sitio web de aterrizaje (landing page) cinemática, responsiva y de alto impacto visual para la hamburguesería de nivel premium "Andyburger". Debe lucir idéntico, utilizando exactamente la misma estructura, textos reales, imágenes, videos, efectos de textura, fuentes tipográficas y comportamientos interactivos definidos en esta especificación. 
+
+### ⚙️ REQUISITOS TECNOLÓGICOS Y DEPENDENCIAS
+- **Librería principal**: React 18+ o 19 (TypeScript)
+- **Framework de Estilos**: Tailwind CSS v4 (utiliza la sintaxis estándar @theme en index.css)
+- **Librería de Animaciones**: Framer Motion (importes desde 'motion/react' para usar motion.div, motion.img, etc.)
+- **Iconos**: Lucide React (`lucide-react`) usando los iconos: `ArrowRight`, `Flame`, `Beef`, `Leaf`, `Instagram`, `Twitter`, `Facebook`, `Youtube`.
+
+---
+
+### 🎨 CONFIGURACIÓN DE ESTILOS GLOBALES (index.css)
+Configura en tu archivo CSS global (`index.css`) las siguientes variables de color, importaciones de fuentes y la clase personalizada para el efecto texturizado desgastado de fuego con filtros SVG:
+
+```css
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&family=Dancing+Script:wght@700&family=Inter:wght@400;700&display=swap');
+
+@theme {
+  --font-display: "Poppins", sans-serif;
+  --font-poppins: "Poppins", sans-serif;
+  --font-script: "Dancing Script", cursive;
+  --font-sans: "Inter", sans-serif;
+  
+  --color-burger-yellow: #ffc222;
+  --color-burger-orange: #f27d26;
+  --color-burger-purple: #420264;
+}
+
+@layer base {
+  body {
+    @apply antialiased overflow-x-hidden bg-black;
+  }
+}
+
+/* Efecto de Texto Volcánico Degradado y Desgastado */
+.burger-textured {
+  position: relative;
+  background: linear-gradient(180deg, #ffc222 0%, #f27d26 50%, #e11d48 100%);
+  background-size: 100% 200%;
+  background-image: url('https://www.transparenttextures.com/patterns/grunge-wall.png'), 
+                    linear-gradient(180deg, #ffc222 0%, #f27d26 50%, #e11d48 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  text-transform: uppercase;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  filter: url(#rough-edges) drop-shadow(0 0 8px rgba(242, 125, 38, 0.5));
+  display: inline-block;
+  animation: fire-flow 4s ease-in-out infinite;
+}
+
+@keyframes fire-flow {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 0% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+.text-stroke {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
+}
+🕹️ LÓGICA DE INTERACCIÓN (Paralaje con Mouse)
+Implementa un efecto de paralaje capturando el movimiento del cursor sobre el contenedor principal utilizando los módulos que ofrece Framer Motion en React:
+Usa useMotionValue(0) para rastrear las coordenadas mouseX y mouseY (de -0.5 a 0.5).
+Aplica una interpolación suave por resortes con un objeto de configuración const springConfig = { stiffness: 100, damping: 30 }.
+Deriva variables para las imágenes de fondo:
+moveX = useSpring(useTransform(mouseX, [-0.5, 0.5], [-30, 30]), springConfig)
+moveY = useSpring(useTransform(mouseY, [-0.5, 0.5], [-30, 30]), springConfig)
+Almacena las variaciones en las propiedades style={{ x: moveX, y: moveY, scale: 1.1 }} de las capas motion.img en las secciones 2, 3 y 4.
+🖥️ ESTRUCTURA Y CONTENIDO DE LAS SECCIONES (6 Bloques Verticales)
+El contenedor principal de la aplicación (App.tsx) debe actuar como scroll vertical continuo con efecto "snap" (bloqueo táctil de pantalla) mediante las clases Tailwind: h-screen w-full overflow-y-scroll snap-y snap-mandatory scroll-smooth bg-black selection:bg-burger-yellow selection:text-black.
+1. SECCIÓN 1: HÉROE CON VIDEO DE FONDO (Pantalla Completa a Todo Color)
+Fondo: Elemento <video> con el código autoPlay muted loop playsInline className="h-full w-full object-cover".
+URL del video: https://andreswebm.com/webs-ejemplo/burger/herob-.mp4
+REGLA CRÍTICA: No utilices capas de opacidad ni overlays que apaguen o maten el color del video directo en el div hermano, para mantener el video en pantalla completa a todo color.
+Contenido del Héroe:
+Marca: "Andyburger" con una animación desde la izquierda (initial={{ x: -20, opacity: 0 }}) en tipografía Poppins, font-black text-4xl text-white drop-shadow-[0_4px_15px_rgba(0,0,0,0.8)] md:text-5xl.
+Encabezado: Dos títulos gigantes con la clase .burger-textured que digan:
+"LA MÁS"
+"BRUTAL"
+Aplicarles un tamaño fluido text-[50px] font-black leading-[0.75] md:text-[110px].
+Franja/Etiqueta: Un badge en ángulo (initial={{ scale: 0.8, opacity: 0, rotate: -3 }} animate={{ scale: 1, opacity: 1, rotate: -2 }}) con fondo blanco, texto negro: "DOBLE CARNE. QUESO INFINITO." en tipografía sans de alto peso y tracking ajustado.
+Botón Acción: "EXPLORAR MENU" con gradiente from-burger-orange to-burger-yellow, bordes redondeados completos, texto negro en negrita, tracking espaciado que escale ligeramente en hover y contenga un icono de flecha derecha (ArrowRight) que se desplace continuamente al pasar el mouse por encima.
+Indicador de Scroll: Animación infinita vertical en el extremo inferior que represente una línea degradada de burger-yellow a transparente.
+2. SECCIÓN 2: EXPLOSIÓN DE SABOR (Fuego en tu boca)
+Fondo con Paralaje: Imagen con URL https://andreswebm.com/webs-ejemplo/burger/1.png que reaccione al paralaje con el cursor (moveX, moveY). Un overlay lateral sutil para contraste.
+Contenido:
+Título superior: "FUEGO EN" <br/> "<span className="text-burger-yellow">TU BOCA</span>", tipografía display text-5xl font-black italic md:text-8xl leading-[0.9] text-white.
+Párrafo descriptivo: "Receta volcánica con chiles ahumados, carne de pastoreo y nuestra salsa secreta "Hellfire".", en tipografía Poppins font-bold text-lg md:text-xl text-white/90.
+Botón acción: "PROBAR AHORA" con borde semi-transparente blanco border-2 border-white/40 bg-white/5 sobre una capa con desenfoque de fondo (backdrop blur), que cambie su fondo a burger-yellow, su texto a negro y el borde a burger-yellow en hover de forma fluida.
+3. SECCIÓN 3: CALIDAD PREMIUM
+Fondo con Paralaje: Imagen con URL https://andreswebm.com/webs-ejemplo/burger/2.png que reaccione al cursor y degradado lateral para asegurar legibilidad.
+Contenido:
+Etiqueta superior destacada: "MATERIA PRIMA ARROLLADORA" en color de fondo bg-burger-orange text-white con bordes completamente redondeados en formato tracking super-espaciado.
+Encabezado Gigante: "CALIDAD" <br/> "<span className="text-burger-yellow">PREMIUM</span>" en tipografía Poppins ultranegra.
+Rejilla de Características (Grid de 3 columnas):
+Tarjeta 1: Icono Beef, Título: "CARNE SELECCIONADA", Descripción: "Cortes con 100% grasa natural."
+Tarjeta 2: Icono Leaf, Título: "HUERTO LOCAL", Descripción: "Vegetales frescos cada mañana."
+Tarjeta 3: Icono Flame, Título: "PARRILLA REAL", Descripción: "Mezquite y carbón vegetal."
+Estilo de las Tarjetas: Fondo negro translúcido bg-black/40 backdrop-blur-xl, bordes curvos muy amplios (rounded-[2rem]), borde fino border-white/10. En hover, la tarjeta debe desplazarse verticalmente hacia arriba (hover:y-[-5px]), transformar su fondo a un pleno burger-yellow y todos los textos e iconos internos a color negro de forma coordinada con animaciones CSS.
+4. SECCIÓN 4: MÁXIMA EXPERIENCIA (Triple Placer)
+Fondo con Paralaje: Imagen con URL https://andreswebm.com/webs-ejemplo/burger/3.png que reaccione al cursor.
+Contenido:
+Ubicación del texto: Alineado en flexbox en el extremo inferior del viewport con espacio de separación inferior preciso (pb-36 md:pb-48) para que los textos queden perfectamente ubicados a unos 30 píxeles más abajo del centro, proporcionando un margen de diseño cinemático óptimo.
+Título: "TRIPLE" <br/> "<span className="text-burger-yellow uppercase">PLACER</span>" con fuente gigante text-5xl font-black italic md:text-[140px] leading-[0.8] text-white drop-shadow-2xl.
+Subtitulo descriptivo: "No es solo una hamburguesa, es un monumento al sabor. Tres niveles de carne angus premium y queso fundido." con sombra de texto para optimizar legibilidad.
+Botón: "RESERVAR MESA", fondo burger-orange, texto blanco con tracking ancho, estilo elíptico, que cambie en hover a fondo burger-yellow y texto negro.
+5. SECCIÓN 5: MENÚ COMPLETO DESTACADO (Menú a la Carta)
+Fondo: Imagen de textura de fondo en todo color con URL https://andreswebm.com/webs-ejemplo/burger/4.png aplicando un oscurecido muy ligero (bg-black/10).
+Arquitectura de Rejilla (Columnas Principal 1 Lg : 3 Lg):
+Columna Izquierda (Burger):
+Encabezado: "Burger" en cursiva oblicua pesada de color text-burger-orange.
+Lista de 4 elementos con estructura de carta: Al pasar el cursor, el nombre del plato se pinta en burger-yellow:
+Nombre: "Vikingo King", Precio: "$12"
+Descripción: "Doble carne, queso cheddar, cebolla crispy y salsa vikinga."
+Columna Central:
+Un titular superpuesto cinemático en el centro: "Taste" en un naranja cursiva script (Dancing Script), superpuesto sobre la palabra degradada gigante "BRUTAL" con la clase de fuego rusticada .burger-textured (text-9xl md:text-[180px] drop-shadow-[0_20px_50px_rgba(0,0,0,1)]).
+Columna Derecha (Extra Patty):
+Encabezado: "Extra Patty" en cursiva oblicua de color text-burger-orange.
+Lista de 3 elementos alineados al extremo derecho (con estructura reversa rápida):
+Nombre: "The Kraken", Precio: "$15"
+Descripción: "Triple piso de carne, Bacon ahumado y extra de salsa Bourbon."
+Insignia Giratoria inferior: Un bloque inclinado (rotate-2) de color burger-yellow con texto en negro en tipografía display: "Unique Taste / & Elegant".
+Bloque Footer de la Sección:
+Separación mediante borde sutil superior:
+Izquierda: Llamada a la acción "Sigue la ruta del fuego", y fila de accesos directos de redes con iconos Instagram, Twitter, Facebook, Youtube que cambian de color blanco a burger-yellow al pasar el puntero.
+Derecha: Un gran informativo de entrega rápida: "Delivery Order:" <br/> "<span className="text-burger-yellow text-3xl">222-222-2222</span>".
+6. SECCIÓN 6: FOOTER CINEMÁTICO INTEGRAL
+Estándar de Pie de Página:
+Color de fondo negro absoluto (bg-black), separador superior.
+Contenido alineado para pantallas grandes y agrupado en móviles:
+Identidad: "BURGXR" con subtítulo "Sabor Salvaje desde 2024".
+Enlaces de interés: "Instagram", "TikTok", "Twitter" en letra ultra-condensada de color text-white/60 con transición limpia a burger-yellow.
+Copyright: "© 2024 Andyburger. Hecho con fuego." en gris ultra suave con tipografía sans condensada de peso pesado.
+🎨 FILTROS SVG PARA EFECTO DESGASTADO (Añadir al final del JSX)
+Por favor, asegúrate de colocar este nodo SVG invisible en el componente para dar soporte a la distorsión analógica (rough edges) usada en la clase .burger-textured:
+code
+Jsx
+<svg style={{ position: 'absolute', width: 0, height: 0 }}>
+  <filter id="rough-edges">
+    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="5" result="noise" />
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" />
+  </filter>
+</svg>
+Construye todo el código usando componentes funcionales estructurando limpiamente las secciones y asegúrate de importar motion de motion/react. El resultado final debe ser visualmente impactante, con animaciones fluidas al entrar las secciones al campo visual (whileInView) y transiciones de paralaje premium basados en resortes físicos (no lineales).
+code
+Code
+***
+
+### 📝 Resumen del Concepto de Diseño que genera este Prompt:
+* **Tema Visual "Cosmic Lava"**: Aplica un contraste de fondo negro profundo cinemático con los colores vibrantes del fuego como la paleta **Yellow Curry (#ffc222)** y **Warm Sunset (#f27d26)**.
+* **Estructura Interactiva**: Utiliza un sistema responsivo fluido, efectos de paralaje al mover el cursor basados en resortes de alta precisión con la física de Framer Motion, y transiciones por sección de bloqueo táctil continuo (*Scroll Snap*).
+* **Tipografías Optimizadas**: Utiliza tipografías profesionales seleccionando el cuerpo y la potencia rítmica de **Poppins** (en displays gigantes y botones de acción) junto a la versatilidad de lectura en pantallas OLED de **Inter** (en información detallada y subsecciones).
